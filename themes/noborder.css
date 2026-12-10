@@ -1,0 +1,260 @@
+/* Borderless theme: keep the existing page structure and remove visible UI borders. */
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: Canvas;
+    color: CanvasText;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 12px 15px;
+    background: Canvas;
+    color: CanvasText;
+}
+
+header {
+    margin: 0 0 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: color-mix(in srgb, CanvasText 7%, Canvas);
+}
+
+h1 {
+    margin: 0.35em 0;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 650;
+}
+
+.toolbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+button,
+input,
+select,
+textarea {
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, CanvasText 8%, Canvas);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+button:hover {
+    background: color-mix(in srgb, CanvasText 14%, Canvas);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    background-color: color-mix(in srgb, Highlight 12%, Canvas);
+}
+
+button img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+#my_api,
+select {
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+#my_api {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+#my_api::placeholder,
+#textrinput::placeholder {
+    color: color-mix(in srgb, CanvasText 55%, Canvas);
+    opacity: 1;
+}
+
+.Typebox {
+    height: calc(100vh - 150px);
+    min-height: 240px;
+}
+
+#textrinput {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    resize: none;
+    border-radius: 14px;
+    background: color-mix(in srgb, CanvasText 5%, Canvas);
+    color: CanvasText;
+    line-height: 1.6;
+}
+
+.SettingPage {
+    width: min(720px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(80vh, 640px);
+    padding: 20px;
+    gap: 20px;
+    border-radius: 18px;
+    background: Canvas;
+    color: CanvasText;
+}
+
+.SettingPage[open] {
+    display: flex;
+}
+
+.SettingPage::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+.Title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Title h1 {
+    margin: 0;
+}
+
+.exir {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, CanvasText 8%, Canvas);
+}
+
+.Tabs {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.Tabs button {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.Pages {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+}
+
+.page {
+    margin: 0;
+    padding: 16px;
+    border-radius: 14px;
+    background: color-mix(in srgb, CanvasText 5%, Canvas);
+}
+
+.page + .page {
+    margin-top: 12px;
+}
+
+.page h1 {
+    font-size: 1.35rem;
+}
+
+.page p {
+    line-height: 1.6;
+}
+
+hr {
+    height: 1px;
+    margin: 12px 0;
+    background: color-mix(in srgb, CanvasText 16%, Canvas);
+}
+
+input[type='checkbox'] {
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0 6px 0 0;
+    appearance: none;
+    vertical-align: -0.15em;
+    border-radius: 4px;
+    background: color-mix(in srgb, CanvasText 16%, Canvas);
+    cursor: pointer;
+}
+
+input[type='checkbox']:checked {
+    background: Highlight;
+}
+
+input[type='checkbox']:checked::after {
+    display: block;
+    width: 0.35em;
+    height: 0.65em;
+    margin: 0.12em 0 0 0.35em;
+    border: 0 !important;
+    border-right: 2px solid HighlightText !important;
+    border-bottom: 2px solid HighlightText !important;
+    content: '';
+    transform: rotate(45deg);
+}
+
+.exir img {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 8px;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    .SettingPage[open] {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .Tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .Typebox {
+        height: calc(100vh - 180px);
+    }
+}
