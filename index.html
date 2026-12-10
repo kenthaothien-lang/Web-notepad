@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="themes/design.css" id="theme_link">
+</head>
+<body>
+    <header>
+        <div class="Intro only">
+            <h1>Web NotePad</h1>
+        </div>
+        <hr>
+        <div class="toolbox">
+        <button type="button" id="newb">
+            <img src="assets/new.svg" alt="New">
+        </button>
+        <button type="button" id="openb">
+            <img src="assets/open-file.svg" alt="Open">
+        </button>
+        <input type="file" id="can_opener" accept=".txt,.md,text/plain" hidden>
+        <button type="button" id="saveme">
+            <img src="assets/save.svg" alt="Save">
+        </button>
+        <input type="text" id="my_api" placeholder="File name (default: file.txt)">
+        <button type="button" id="stgBtn">
+            <img src="assets/settings.svg" alt="Settings">
+        </button>
+        </div>
+    </header>
+    <div class="Typebox">
+        <textarea name="NotePadder" id="textrinput" placeholder="Type here"></textarea>
+    </div>
+    <dialog class="SettingPage" id="Setting">
+        <div class="Title">
+            <button class="exir" type="button" id="CloseBtn">
+                <img src="assets/settings/x.svg" alt="X">
+            </button>
+            <h1>Settings</h1>
+        </div>
+        <div class="Tabs">
+            <button type="button" id="lookbtn">
+                <img src="assets/settings/appearance.svg" alt="X">
+                "Appearance"
+            </button>
+            <button type="button" id="infobtn">
+                <img src="assets/settings/info.svg" alt="X">
+                "About NotePad"
+            </button>
+        </div>
+        <div class="Pages">
+            <section class="page">
+                <h1>Appearance</h1>
+                <hr>
+                <input type="checkbox" id="lightdark">
+                <label for="lightdark">Dark Mode</label>
+                <br>
+                <label for="Theme">Themes</label>
+                <select id="Theme"></select>
+            </section>
+            <section class="page">
+                <h1>About Notepad</h1>
+                <hr>
+                <p>Web Notepad is an open source web-powered simple Notepad that could write, save and customize</p>
+            </section>
+        </div>
+    </dialog>
+    <script src="save_stg.js"></script>
+    <script src="open.js"></script>
+    <script src="themes.js"></script>
+</body>
+</html>
