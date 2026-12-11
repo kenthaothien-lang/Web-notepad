@@ -1,48 +1,277 @@
-body {
-    margin: 0;
-    margin-left: 15px;
-    margin-right: 15px;
-}
-button {
-    margin: 5px;
-}
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #202a35;
+    background: #fff;
+    --page-bg: #fff;
+    --header-bg: ghostwhite;
+    --panel-bg: azure;
+    --control-bg: #f7ffff;
+    --text-color: #202a35;
+    --muted-color: #53616d;
+    --accent-color: red;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 15px 15px;
+    background: var(--page-bg);
+    color: var(--text-color);
+}
+
 header {
-    background-color:ghostwhite;
-    padding: 10px;
-    margin: 5px;
+    margin: 5px 0 12px;
+    padding: 12px;
     border-radius: 10px;
+    background: var(--header-bg);
 }
+
+h1 {
+    margin: 0.35em 0;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.toolbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+button,
+input,
+select,
+textarea {
+    color: inherit;
+    font: inherit;
+}
+
+button,
+input,
+select {
+    min-height: 40px;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #c8d6d9;
+    border-radius: 9px;
+    background: var(--control-bg);
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+button:hover {
+    background: var(--panel-bg);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #276b78;
+    outline-offset: 2px;
+}
+
+button img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+#my_api,
+select {
+    padding: 8px 12px;
+    border: 1px solid #c8d6d9;
+    border-radius: 9px;
+    background: var(--control-bg);
+}
+
+#my_api {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+#my_api::placeholder,
+#textrinput::placeholder {
+    color: var(--muted-color);
+    opacity: 1;
+}
+
+.Typebox {
+    height: calc(100vh - 150px);
+    min-height: 240px;
+}
+
 #textrinput {
+    display: block;
     width: 100%;
     height: 100%;
-    padding: 10px;
-    box-sizing: border-box;
+    padding: 14px;
     resize: none;
+    border: 1px solid #c8d6d9;
+    border-radius: 10px;
+    background: var(--control-bg);
+    line-height: 1.6;
 }
-.Typebox {
-height: calc(100vh - 150px);
-}
-h1 {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-.exir {
-    border-radius: 50%;
-    background-color: red;
-}
+
 .SettingPage {
-    display: flex;
-    background-color: azure;
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(80vh, 640px);
+    padding: 20px;
+    gap: 20px;
+    border: 1px solid #c8d6d9;
     border-radius: 15px;
+    background: var(--panel-bg);
+    color: var(--text-color);
 }
+
+.SettingPage[open] {
+    display: flex;
+}
+
+.SettingPage::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+.Title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Title h1 {
+    margin: 0;
+}
+
+.exir {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: #fff;
+}
+
 .Tabs {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
+    gap: 8px;
 }
+
+.Tabs button {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.Pages {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+}
+
 .page {
-    margin: 5px;
-    background-color: azure;
-    
+    margin: 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--panel-bg);
+}
+
+.page + .page {
+    margin-top: 12px;
+}
+
+.page h1 {
+    font-size: 1.35rem;
+}
+
+.page p {
+    line-height: 1.6;
+}
+
+hr {
+    height: 1px;
+    margin: 12px 0;
+    border: 0;
+    background: #c8d6d9;
+}
+
+input[type='checkbox'] {
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0 6px 0 0;
+    accent-color: #276b78;
+    vertical-align: -0.15em;
+}
+
+.exir img {
+    width: 18px;
+    height: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        color: #e8eff2;
+        background: #151c21;
+        --page-bg: #151c21;
+        --header-bg: #222b31;
+        --panel-bg: #26363a;
+        --control-bg: #202a30;
+        --text-color: #e8eff2;
+        --muted-color: #b6c3c9;
+    }
+
+    button,
+    #my_api,
+    select,
+    #textrinput {
+        border-color: #52646b;
+    }
+
+    hr {
+        background: #52646b;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 0 8px 8px;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    .SettingPage[open] {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .Tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .Typebox {
+        height: calc(100vh - 180px);
+    }
 }
